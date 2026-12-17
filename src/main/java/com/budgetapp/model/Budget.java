@@ -1,21 +1,29 @@
 package com.budgetapp.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Budget {
+public class Budget implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String monthYear;
     private double monthlyIncome;
     private List<Category> categories;
+    private List<Transaction> transactions;
 
     public Budget(String monthYear, double monthlyIncome) {
         this.monthYear = monthYear;
         this.monthlyIncome = monthlyIncome;
         this.categories = new ArrayList<>();
+        this.transactions = new ArrayList<>();
     }
 
     public void addCategory(Category category) {
         categories.add(category);
+    }
+
+    public void addTransaction(Transaction transaction) {
+        transactions.add(transaction);
     }
 
     public double getTotalAllocated() {
@@ -43,7 +51,16 @@ public class Budget {
         return monthlyIncome;
     }
 
+    public void setMonthlyIncome(double monthlyIncome) {
+        this.monthlyIncome = monthlyIncome;
+    }
+
     public List<Category> getCategories() {
         return categories;
     }
+
+    public List<Transaction> getTransactions() {
+        return transactions;
+    }
 }
+
